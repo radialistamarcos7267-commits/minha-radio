@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #f5f7fb;
+  color: #3c8661;
+}
+
+.titulo {
+  font-size: 2rem;
+  color: #7e2736;
+}
+
+.botao {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background-color: #2f949b;
+}

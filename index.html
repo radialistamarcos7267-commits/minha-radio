@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rádio Live Curitiba - Ao Vivo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonte moderna do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <img src="radio 1.jpeg" alt="Logotipo Rádio Live Curitiba" class="logo">
+                <div>
+                    <h1>RÁDIO LIVE CURITIBA</h1>
+                    <p class="slogan">A sua rádio, a sua música!</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#inicio">Início</a>
+                <a href="#programacao">Programação</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SEÇÃO AO VIVO / PLAYER -->
+        <section id="inicio" class="hero-player">
+            <div class="badge-live">
+                <span class="pulse"></span> AO VIVO AGORA
+            </div>
+            <h2>Ouça a Rádio Live Curitiba</h2>
+            <p>A melhor programação musical e informação em tempo real para você!</p>
+
+            <!-- PLAYER DE ÁUDIO PRONTO -->
+            <div class="audio-box">
+                <button id="playBtn" class="play-button" onclick="togglePlay()">▶ natal
+                    
+                </button>
+                <div class="audio-info">
+                    <span id="statusText">Clique para iniciar a transmissão</span>
+                    <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="0.8" title="Volume">
+                </div>
+                
+            
+                -->
+                <audio id="radioStream" preload="none">
+                    <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
+                    Seu navegador não suporta o player de áudio.
+                </audio>
+            </div>
+
+            <div class="youtube-link-box">
+                <p>Prefere acompanhar pelo YouTube? <a href="https://youtube.com/@marcosantonioguirelli5304?si=GYGT2k1hcyRzXCAr" target="_blank">Acesse nosso canal oficial aqui ↗</a></p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROGRAMAÇÃO -->
+        <section id="programacao">
+            <h2 class="section-title">🎵 Nossa Programação</h2>
+            <div class="grid-programacao">
+                <div class="card">
+                    <span class="horario">06h às 10h</span>
+                    <h3>Bom Dia Curitiba</h3>
+                    <p>Música, notícias locais e alegria para começar o dia com energia.</p>
+                </div>
+                <div class="card">
+                    <span class="horario">10h às 14h</span>
+                    <h3>Top Musical</h3>
+                    <p>Os maiores sucessos nacionais e internacionais do momento.</p>
+                </div>
+                <div class="card">
+                    <span class="horario">14h às 19h</span>
+                    <h3>Conexão Live</h3>
+                    <p>Entretenimento, pedidos musicais e muita interação com os ouvintes.</p>
+                </div>
+                <div class="card">
+                    <span class="horario">19h às 00h</span>
+                    <h3>Noite Live</h3>
+                    <p>As melhores músicas e clássicos selecionados para embalar a sua noite.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre" class="sobre-box">
+            <h2 class="section-title">📻 Sobre Nossa Rádio</h2>
+            <p>A <strong>Rádio Live Curitiba</strong> nasceu com a missão de levar música de qualidade, informação relevante e entretenimento de primeira para ouvintes da capital paranaense e de todo o Brasil, 24 horas por dia no ar.</p>
+        </section>
+
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato">
+            <h2 class="section-title">📱 Entre em Contato & Peça sua Música</h2>
+            <div class="social-buttons">
+                <a href="https://wa.me" target="_blank" class="btn-social whatsapp">💬 WhatsApp</a>
+                <a href="https://instagram.com/" target="_blank" class="btn-social instagram">📸 Instagram</a>
+                <a href="https://facebook.com/" target="_blank" class="btn-social facebook">👍 Facebook</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>Rádio Live Curitiba</strong> — Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Script simples para controlar o Play/Pause e Volume -->
+    <script>
+        const audio = document.getElementById('radioStream');
+        const playBtn = document.getElementById('playBtn');
+        const statusText = document.getElementById('statusText');
+        const volumeControl = document.getElementById('volumeControl');
+
+        audio.volume = 0.8;
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '⏸ Pausar';
+                playBtn.classList.add('playing');
+                statusText.textContent = 'Tocando agora: Rádio Live Curitiba';
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶ s';
+                playBtn.classList.remove('playing');
+                statusText.textContent = 'Transmissão pausada';
+            }
+        }
+
+        volumeControl.addEventListener('input', function() {
+            audio.volume = this.value;
+        });
+    </script>
+
+</body>
+</html>
